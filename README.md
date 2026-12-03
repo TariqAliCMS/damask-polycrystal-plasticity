@@ -10,31 +10,40 @@ tension and shear**, run with the spectral solver of
 This repository contains the simulation setups, run and post-processing scripts, results and
 figures. DAMASK itself is not included; see [Software](#software).
 
-<p align="center">
-  <img src="docs/figures/fig2_stress_and_slip_maps.png" width="100%"><br>
-  <em>Von Mises stress (top) and accumulated slip (bottom) at 5 % strain, mid-plane slice of
-  the 64 × 64 × 32 grid. The load axis is z (out of the page) for compression and tension.</em>
-</p>
+## 3D results (128 × 128 × 64, 20 grains, 5 % strain)
 
-## Results at a glance
+### Von Mises stress
 
-| Load case (5 % strain) | von Mises stress, 64 × 64 × 32 | 128 × 128 × 64 | difference |
-|---|---|---|---|
-| Compression | 83.60 MPa | 83.60 MPa | < 0.01 % |
-| Tension | 82.67 MPa | 82.67 MPa | < 0.01 % |
-| Shear | 84.19 MPa | 84.16 MPa | 0.04 % |
+| Compression | Tension | Shear |
+|:---:|:---:|:---:|
+| <img src="docs/3d/compression/damask_c_3d_stress_movie.gif" width="100%"> | <img src="docs/3d/tension/damask_t_3d_stress_movie.gif" width="100%"> | <img src="docs/3d/shear/damask_s_3d_stress_movie.gif" width="100%"> |
 
-<p align="center"><img src="docs/figures/fig1_stress_strain.png" width="100%"></p>
+### Equivalent strain
 
-- **Resolution-converged.** Doubling the resolution in every direction (8× the voxels)
-  changes the response by less than 0.04 %.
-- **Elastic–plastic transition.** Yielding sets in at about 77 MPa in tension and compression
-  and about 80 MPa in shear, after which the power-law hardening takes over.
-- **Tension and compression differ slightly** (82.67 vs 83.60 MPa at 5 %). This is a
-  large-deformation effect captured by DAMASK's finite-strain formulation. A small-strain
-  model would give the same value for both.
-- **Stress and slip localise at grain boundaries and triple junctions,** and the stress level
-  varies from grain to grain with crystal orientation.
+| Compression | Tension | Shear |
+|:---:|:---:|:---:|
+| <img src="docs/3d/compression/damask_c_3d_strain_movie.gif" width="100%"> | <img src="docs/3d/tension/damask_t_3d_strain_movie.gif" width="100%"> | <img src="docs/3d/shear/damask_s_3d_strain_movie.gif" width="100%"> |
+
+### Grain deformation
+
+| Compression | Tension | Shear |
+|:---:|:---:|:---:|
+| <img src="docs/3d/compression/damask_c_3d_grain_movie.gif" width="100%"> | <img src="docs/3d/tension/damask_t_3d_grain_movie.gif" width="100%"> | <img src="docs/3d/shear/damask_s_3d_grain_movie.gif" width="100%"> |
+
+Each animation runs over the 30 load increments to 5 % strain. Displacements are amplified
+×2 so that the deformation is visible. The stress and strain views are drawn on an averaged
+deformed shape and coloured with the DAMASK fields; the grain view uses the DAMASK deformed
+shape. Full-resolution stills at increments 1, 10, 20 and 30 are in [`docs/3d/`](docs/3d).
+
+- **Stress concentrates at grain boundaries and triple junctions,** and its level changes from
+  grain to grain with crystal orientation (about 60–115 MPa, against a mean of about 83 MPa).
+- **Strain is heterogeneous too:** the most strained regions carry about 1.6 times the average
+  strain, and hard-oriented grains deform noticeably less.
+- **Compression and tension produce very similar patterns;** shear activates a different set of grains.
+
+## Stress–strain response
+
+<p align="center"><img src="docs/figures/damask_stress_strain.png" width="70%"></p>
 
 ## Simulation setup
 
@@ -82,7 +91,9 @@ python scripts/analysis.py <directory with poly20_<grid>/<case>/postProc> .
 | `inputs/compression.load`, `tension.load`, `shear.load` | load cases |
 | `scripts/run_case.sh` | runs one case with DAMASK |
 | `scripts/postprocess.sh` | extracts averaged and full-field tables with `postResults` |
-| `scripts/analysis.py` | Cauchy and von Mises stress, tables and figures |
+| `scripts/analysis.py` | Cauchy and von Mises stress per increment (tables) |
+| `scripts/plot_curves.py` | stress–strain figure |
+| `docs/3d/<case>/` | 3D animations and stills of stress, strain and grains |
 | `results/stress_strain_<case>_<grid>.csv` | deformation gradient, Cauchy stress and von Mises stress per increment |
 
 ## Software
