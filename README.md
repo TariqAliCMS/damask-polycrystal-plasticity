@@ -45,6 +45,19 @@ shape. Full-resolution stills at increments 1, 10, 20 and 30 are in [`docs/3d/`]
 
 <p align="center"><img src="docs/figures/damask_stress_strain.png" width="70%"></p>
 
+| Load case (5 % strain) | von Mises stress, 64 × 64 × 32 | 128 × 128 × 64 | difference |
+|---|---|---|---|
+| Compression | 83.60 MPa | 83.60 MPa | < 0.01 % |
+| Tension | 82.67 MPa | 82.67 MPa | < 0.01 % |
+| Shear | 84.19 MPa | 84.16 MPa | 0.04 % |
+
+- **Resolution-converged.** Doubling the resolution in every direction (8× the voxels)
+  changes the response by less than 0.04 %.
+- **Elastic–plastic transition.** Yielding sets in at about 77 MPa in tension and compression
+  and about 80 MPa in shear, after which the power-law hardening takes over.
+- **Tension and compression differ slightly** (82.67 vs 83.60 MPa at 5 %), a large-deformation
+  effect captured by DAMASK's finite-strain formulation.
+
 ## Simulation setup
 
 | | |
