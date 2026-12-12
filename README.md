@@ -119,5 +119,5 @@ crystal up to the component scale*, Computational Materials Science **158**, 420
 
 ## Author
 
-Tariq Ali, Computational Materials Science Lab, School of Materials Science and Engineering,
+Tariq Ali, School of Materials Science and Engineering,
 Kookmin University, Seoul.
