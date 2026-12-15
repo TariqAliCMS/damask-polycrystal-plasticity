@@ -1,14 +1,18 @@
-# Polycrystal Crystal Plasticity with DAMASK
+# Polycrystal Crystal Plasticity: DAMASK and my GPU Solver (cpfft)
 
 ![software](https://img.shields.io/badge/simulations-DAMASK%202.0.3-blue)
 ![model](https://img.shields.io/badge/model-phenomenological%20power%20law-orange)
 ![converged](https://img.shields.io/badge/resolution-converged%20(0.04%20%25)-success)
+![cpfft](https://img.shields.io/badge/cpfft%20vs%20DAMASK-within%200.7%20%25-success)
 
 Full-field crystal-plasticity simulations of a 20-grain FCC polycrystal under **compression,
 tension and shear**, run with the spectral solver of
 [DAMASK](https://damask-multiphysics.org) (Düsseldorf Advanced Material Simulation Kit).
-This repository contains the simulation setups, run and post-processing scripts, results and
-figures. DAMASK itself is not included; see [Software](#software).
+The same 20-grain problem was also solved with **cpfft**, my own GPU (CUDA) FFT
+crystal-plasticity solver, and compared with DAMASK; see
+[cpfft compared with DAMASK](#cpfft-compared-with-damask).
+This repository contains results, figures and data only. DAMASK itself is not included;
+see [Software](#software).
 
 ## 3D results (128 × 128 × 64, 20 grains, 5 % strain)
 
@@ -57,6 +61,54 @@ shape. Full-resolution stills at increments 1, 10, 20 and 30 are in [`docs/3d/`]
   and about 80 MPa in shear, after which the power-law hardening takes over.
 - **Tension and compression differ slightly** (82.67 vs 83.60 MPa at 5 %), a large-deformation
   effect captured by DAMASK's finite-strain formulation.
+
+## cpfft compared with DAMASK
+
+cpfft is a full-field crystal-plasticity solver that I wrote in CUDA. It runs entirely on
+one GPU in double precision. It uses the same spectral (FFT) approach as DAMASK but a
+small-strain formulation. Both codes were given the same grains, orientations, material
+constants and loading (128 × 128 × 64 voxels, 30 load steps to 5 %).
+
+<p align="center"><img src="docs/cpfft/cpfft_vs_damask_tension.png" width="70%"></p>
+
+**Figure A.** Tension: von Mises stress against applied strain. Line: DAMASK. Circles: cpfft.
+
+<p align="center"><img src="docs/cpfft/cpfft_vs_damask_compression.png" width="70%"></p>
+
+**Figure B.** Compression. The two codes agree to 0.7 % at 5 % strain.
+
+<p align="center"><img src="docs/cpfft/cpfft_vs_damask_shear.png" width="70%"></p>
+
+**Figure C.** Shear. The two codes agree to 0.04 %.
+
+| Load case (5 % strain) | DAMASK | cpfft | difference |
+|---|---|---|---|
+| Tension | 82.67 MPa | 83.02 MPa | +0.43 % |
+| Compression | 83.60 MPa | 83.02 MPa | −0.69 % |
+| Shear | 84.16 MPa | 84.20 MPa | +0.04 % |
+
+- **The two codes agree within 0.7 % over the whole curve** in all three load cases.
+- **The small remaining difference is the strain measure.** cpfft is small-strain, so it gives
+  exactly the same stress in tension and compression. DAMASK is finite-strain and gives slightly
+  different values (82.67 vs 83.60 MPa); cpfft sits between them.
+
+### Lattice rotation and texture
+
+cpfft also tracks the rotation of the crystal lattice in every voxel. These figures compare
+it with DAMASK on the 64 × 64 × 32 grid at 5 % strain.
+
+<p align="center"><img src="docs/cpfft/cpfft_texture_rotation_distribution.png" width="85%"></p>
+
+**Figure D.** How far the lattice has rotated in each voxel after 5 % strain, for the three
+load cases. The cpfft and DAMASK histograms lie on top of each other.
+
+<p align="center"><img src="docs/cpfft/cpfft_texture_pf_tension.png" width="85%"></p>
+
+**Figure E.** {111} pole figures in tension. Left: the 20 initial orientations. Each grain
+spreads into a small cluster as it deforms, and cpfft (middle) and DAMASK (right) give the
+same clusters.
+
+Data: [`results/cpfft_vs_damask_128x128x64.csv`](results/cpfft_vs_damask_128x128x64.csv).
 
 ## Simulation setup
 
