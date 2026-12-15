@@ -153,22 +153,6 @@ agree on every system.
 The strain profiles, and all profiles for compression and shear, are in
 [`docs/cpfft/fields/`](docs/cpfft/fields).
 
-### Lattice rotation and texture
-
-cpfft also tracks the rotation of the crystal lattice in every voxel. These figures compare
-it with DAMASK on the 64 × 64 × 32 grid at 5 % strain.
-
-<p align="center"><img src="docs/cpfft/cpfft_texture_rotation_distribution.png" width="85%"></p>
-
-**Figure 14.** How far the lattice has rotated in each voxel after 5 % strain, for the three
-load cases. The cpfft and DAMASK histograms lie on top of each other.
-
-<p align="center"><img src="docs/cpfft/cpfft_texture_pf_tension.png" width="85%"></p>
-
-**Figure 15.** {111} pole figures in tension. Left: the 20 initial orientations. Each grain
-spreads into a small cluster as it deforms, and cpfft (middle) and DAMASK (right) give the
-same clusters.
-
 Data: [`results/cpfft_vs_damask_128x128x64.csv`](results/cpfft_vs_damask_128x128x64.csv).
 
 ## Simulation setup
