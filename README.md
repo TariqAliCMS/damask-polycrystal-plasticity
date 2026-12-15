@@ -71,15 +71,15 @@ constants and loading (128 × 128 × 64 voxels, 30 load steps to 5 %).
 
 <p align="center"><img src="docs/cpfft/cpfft_vs_damask_tension.png" width="70%"></p>
 
-**Figure A.** Tension: von Mises stress against applied strain. Line: DAMASK. Circles: cpfft.
+**Figure 1.** Tension: von Mises stress against applied strain. Line: DAMASK. Circles: cpfft.
 
 <p align="center"><img src="docs/cpfft/cpfft_vs_damask_compression.png" width="70%"></p>
 
-**Figure B.** Compression. The two codes agree to 0.7 % at 5 % strain.
+**Figure 2.** Compression. The two codes agree to 0.7 % at 5 % strain.
 
 <p align="center"><img src="docs/cpfft/cpfft_vs_damask_shear.png" width="70%"></p>
 
-**Figure C.** Shear. The two codes agree to 0.04 %.
+**Figure 3.** Shear. The two codes agree to 0.04 %.
 
 | Load case (5 % strain) | DAMASK | cpfft | difference |
 |---|---|---|---|
@@ -92,6 +92,67 @@ constants and loading (128 × 128 × 64 voxels, 30 load steps to 5 %).
   exactly the same stress in tension and compression. DAMASK is finite-strain and gives slightly
   different values (82.67 vs 83.60 MPa); cpfft sits between them.
 
+### 3D fields at 5 % strain
+
+The same 20 grains, shown on the surfaces of the 128 × 128 × 64 box at the last load step.
+Left: cpfft. Right: DAMASK. Both use the same colour scale.
+
+<p align="center"><img src="docs/cpfft/fields/tension_3d_stress.png" width="100%"></p>
+
+**Figure 4.** Tension, von Mises stress. It ranges from about 60 to 115 MPa and changes mainly
+from grain to grain. cpfft and DAMASK give the same pattern in every grain.
+
+<p align="center"><img src="docs/cpfft/fields/tension_3d_strain.png" width="100%"></p>
+
+**Figure 5.** Tension, equivalent strain. The local strain ranges from about 3 % to 9 % for an
+applied 5 %; the highest strains form narrow bands that start at grain boundaries.
+
+<p align="center"><img src="docs/cpfft/fields/tension_3d_grain.png" width="100%"></p>
+
+**Figure 6.** Tension, the grains on the deformed box.
+
+<p align="center"><img src="docs/cpfft/fields/compression_3d_stress.png" width="100%"></p>
+
+**Figure 7.** Compression, von Mises stress.
+
+<p align="center"><img src="docs/cpfft/fields/compression_3d_strain.png" width="100%"></p>
+
+**Figure 8.** Compression, equivalent strain.
+
+<p align="center"><img src="docs/cpfft/fields/shear_3d_stress.png" width="100%"></p>
+
+**Figure 9.** Shear, von Mises stress.
+
+<p align="center"><img src="docs/cpfft/fields/shear_3d_strain.png" width="100%"></p>
+
+**Figure 10.** Shear, equivalent strain.
+
+The grain views for compression and shear are in [`docs/cpfft/fields/`](docs/cpfft/fields).
+
+### Along a line through the grains
+
+Every component along a line of 128 voxels that crosses several grains, at 5 % tension.
+Black dashed: cpfft. Red solid: DAMASK.
+
+<p align="center"><img src="docs/cpfft/fields/tension_line_stress_profile.png" width="100%"></p>
+
+**Figure 11.** The six stress components. The axial stress σ₃₃ stays between about 50 and
+120 MPa; the other components change sign at grain boundaries. The two codes follow the same
+profile, with differences of a few MPa inside some grains.
+
+<p align="center"><img src="docs/cpfft/fields/tension_line_rss_profile.png" width="100%"></p>
+
+**Figure 12.** Resolved shear stress on all twelve {111}⟨110⟩ slip systems. The two codes agree
+on every system.
+
+<p align="center"><img src="docs/cpfft/fields/tension_line_crss_profile.png" width="100%"></p>
+
+**Figure 13.** Slip resistance (CRSS) on all twelve slip systems, about 32–35 MPa. The two codes
+agree on every system.
+
+The strain profiles, and all profiles for compression and shear, are in
+[`docs/cpfft/fields/`](docs/cpfft/fields).
+
 ### Lattice rotation and texture
 
 cpfft also tracks the rotation of the crystal lattice in every voxel. These figures compare
@@ -99,12 +160,12 @@ it with DAMASK on the 64 × 64 × 32 grid at 5 % strain.
 
 <p align="center"><img src="docs/cpfft/cpfft_texture_rotation_distribution.png" width="85%"></p>
 
-**Figure D.** How far the lattice has rotated in each voxel after 5 % strain, for the three
+**Figure 14.** How far the lattice has rotated in each voxel after 5 % strain, for the three
 load cases. The cpfft and DAMASK histograms lie on top of each other.
 
 <p align="center"><img src="docs/cpfft/cpfft_texture_pf_tension.png" width="85%"></p>
 
-**Figure E.** {111} pole figures in tension. Left: the 20 initial orientations. Each grain
+**Figure 15.** {111} pole figures in tension. Left: the 20 initial orientations. Each grain
 spreads into a small cluster as it deforms, and cpfft (middle) and DAMASK (right) give the
 same clusters.
 
