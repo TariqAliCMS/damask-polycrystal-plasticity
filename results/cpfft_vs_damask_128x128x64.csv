@@ -1,4 +1,4 @@
-load_case,damask_vm_MPa_5pct,cpfft_vm_MPa_5pct,difference_pct_5pct,max_abs_difference_pct
+load_case,damask_vm_MPa_5pct,gpu_solver_vm_MPa_5pct,difference_pct_5pct,max_abs_difference_pct
 tension,82.668,83.025,0.432,0.432
 compression,83.598,83.025,-0.685,0.685
 shear,84.162,84.198,0.043,0.043

@@ -1,15 +1,15 @@
-# Polycrystal Crystal Plasticity: DAMASK and my GPU Solver (cpfft)
+# Polycrystal Crystal Plasticity: DAMASK and my GPU Solver
 
 ![software](https://img.shields.io/badge/simulations-DAMASK%202.0.3-blue)
 ![model](https://img.shields.io/badge/model-phenomenological%20power%20law-orange)
-![cpfft](https://img.shields.io/badge/cpfft%20vs%20DAMASK-within%200.7%20%25-success)
+![gpu](https://img.shields.io/badge/GPU%20solver%20vs%20DAMASK-within%200.7%20%25-success)
 
 Full-field crystal-plasticity simulations of a 20-grain FCC polycrystal under **compression,
 tension and shear**, run with the spectral solver of
 [DAMASK](https://damask-multiphysics.org) (Düsseldorf Advanced Material Simulation Kit).
-The same 20-grain problem was also solved with **cpfft**, my own GPU (CUDA) FFT
-crystal-plasticity solver, and compared with DAMASK; see
-[cpfft compared with DAMASK](#cpfft-compared-with-damask).
+The same 20-grain problem was also solved with **my own GPU solver**, a CUDA FFT
+crystal-plasticity code, and compared with DAMASK; see
+[GPU solver compared with DAMASK](#gpu-solver-compared-with-damask).
 This repository contains results, figures and data only. DAMASK itself is not included;
 see [Software](#software).
 
@@ -55,16 +55,16 @@ shape. Full-resolution stills at increments 1, 10, 20 and 30 are in [`docs/3d/`]
 - **Tension and compression differ slightly** (82.67 vs 83.60 MPa at 5 %), a large-deformation
   effect captured by DAMASK's finite-strain formulation.
 
-## cpfft compared with DAMASK
+## GPU solver compared with DAMASK
 
-cpfft is a full-field crystal-plasticity solver that I wrote in CUDA. It runs entirely on
+The GPU solver is a full-field crystal-plasticity solver that I wrote in CUDA. It runs entirely on
 one GPU in double precision. It uses the same spectral (FFT) approach as DAMASK but a
 small-strain formulation. Both codes were given the same grains, orientations, material
 constants and loading (128 × 128 × 64 voxels, 30 load steps to 5 %).
 
 <p align="center"><img src="docs/cpfft/cpfft_vs_damask_tension.png" width="70%"></p>
 
-**Figure 1.** Tension: von Mises stress against applied strain. Line: DAMASK. Circles: cpfft.
+**Figure 1.** Tension: von Mises stress against applied strain. Line: DAMASK. Circles: GPU solver.
 
 <p align="center"><img src="docs/cpfft/cpfft_vs_damask_compression.png" width="70%"></p>
 
@@ -74,26 +74,26 @@ constants and loading (128 × 128 × 64 voxels, 30 load steps to 5 %).
 
 **Figure 3.** Shear. The two codes agree to 0.04 %.
 
-| Load case (5 % strain) | DAMASK | cpfft | difference |
+| Load case (5 % strain) | DAMASK | GPU solver | difference |
 |---|---|---|---|
 | Tension | 82.67 MPa | 83.02 MPa | +0.43 % |
 | Compression | 83.60 MPa | 83.02 MPa | −0.69 % |
 | Shear | 84.16 MPa | 84.20 MPa | +0.04 % |
 
 - **The two codes agree within 0.7 % over the whole curve** in all three load cases.
-- **The small remaining difference is the strain measure.** cpfft is small-strain, so it gives
+- **The small remaining difference is the strain measure.** The GPU solver is small-strain, so it gives
   exactly the same stress in tension and compression. DAMASK is finite-strain and gives slightly
-  different values (82.67 vs 83.60 MPa); cpfft sits between them.
+  different values (82.67 vs 83.60 MPa); the GPU solver sits between them.
 
 ### 3D fields at 5 % strain
 
 The same 20 grains, shown on the surfaces of the 128 × 128 × 64 box at the last load step.
-Left: cpfft. Right: DAMASK. Both use the same colour scale.
+Left: GPU solver. Right: DAMASK. Both use the same colour scale.
 
 <p align="center"><img src="docs/cpfft/fields/tension_3d_stress.png" width="100%"></p>
 
 **Figure 4.** Tension, von Mises stress. It ranges from about 60 to 115 MPa and changes mainly
-from grain to grain. cpfft and DAMASK give the same pattern in every grain.
+from grain to grain. The GPU solver and DAMASK give the same pattern in every grain.
 
 <p align="center"><img src="docs/cpfft/fields/tension_3d_strain.png" width="100%"></p>
 
@@ -125,7 +125,7 @@ The grain views for compression and shear are in [`docs/cpfft/fields/`](docs/cpf
 ### Along a line through the grains
 
 Every component along a line of 128 voxels that crosses several grains, at 5 % tension.
-Black dashed: cpfft. Red solid: DAMASK.
+Black dashed: GPU solver. Red solid: DAMASK.
 
 <p align="center"><img src="docs/cpfft/fields/tension_line_stress_profile.png" width="100%"></p>
 
