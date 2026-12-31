@@ -2,7 +2,6 @@
 
 ![software](https://img.shields.io/badge/simulations-DAMASK%202.0.3-blue)
 ![model](https://img.shields.io/badge/model-phenomenological%20power%20law-orange)
-![converged](https://img.shields.io/badge/resolution-converged%20(0.04%20%25)-success)
 ![cpfft](https://img.shields.io/badge/cpfft%20vs%20DAMASK-within%200.7%20%25-success)
 
 Full-field crystal-plasticity simulations of a 20-grain FCC polycrystal under **compression,
@@ -49,14 +48,8 @@ shape. Full-resolution stills at increments 1, 10, 20 and 30 are in [`docs/3d/`]
 
 <p align="center"><img src="docs/figures/damask_stress_strain.png" width="70%"></p>
 
-| Load case (5 % strain) | von Mises stress, 64 × 64 × 32 | 128 × 128 × 64 | difference |
-|---|---|---|---|
-| Compression | 83.60 MPa | 83.60 MPa | < 0.01 % |
-| Tension | 82.67 MPa | 82.67 MPa | < 0.01 % |
-| Shear | 84.19 MPa | 84.16 MPa | 0.04 % |
-
-- **Resolution-converged.** Doubling the resolution in every direction (8× the voxels)
-  changes the response by less than 0.04 %.
+- **Von Mises stress at 5 % strain** (128 × 128 × 64): 83.60 MPa in compression,
+  82.67 MPa in tension and 84.16 MPa in shear.
 - **Elastic–plastic transition.** Yielding sets in at about 77 MPa in tension and compression
   and about 80 MPa in shear, after which the power-law hardening takes over.
 - **Tension and compression differ slightly** (82.67 vs 83.60 MPa at 5 %), a large-deformation
@@ -160,7 +153,7 @@ Data: [`results/cpfft_vs_damask_128x128x64.csv`](results/cpfft_vs_damask_128x128
 | | |
 |---|---|
 | Microstructure | 20 grains, each with its own orientation, box 1 × 1 × 0.5 |
-| Grids | 64 × 64 × 32 (131 072 voxels) and 128 × 128 × 64 (1 048 576 voxels), same grains |
+| Grid | 128 × 128 × 64 (1 048 576 voxels) |
 | Crystal structure | FCC, 12 {111}⟨110⟩ slip systems |
 | Elasticity | cubic, C₁₁ = 295.25 GPa, C₁₂ = 122.93 GPa, C₄₄ = 86.16 GPa (elastically isotropic) |
 | Plasticity | phenomenological power law: γ̇₀ = 10⁻³ s⁻¹, n = 5 |
